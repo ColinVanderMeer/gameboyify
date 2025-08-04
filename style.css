@@ -1,0 +1,70 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f0f0;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 90%;
+    width: 600px;
+}
+
+h1 {
+    color: #0f3810;
+    margin-top: 0;
+}
+
+#imageLoader {
+    display: block;
+    margin: 1.5rem auto;
+}
+
+#status {
+    margin: 1rem 0;
+    font-weight: bold;
+    min-height: 1.2em;
+}
+
+.result-container {
+    margin: 1.5rem 0;
+    background-color: #e0e0e0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    display: inline-block;
+}
+
+#resultCanvas {
+    /* The canvas size is set in JS, but this helps with layout */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* This ensures sharp pixels when scaled by CSS */
+    image-rendering: pixelated; 
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #306232;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #0f3810;
+}

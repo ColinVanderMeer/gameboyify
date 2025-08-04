@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Boy Image Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f3810"/>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Game Boy Image Converter</h1>
+        <p>
+            Select a <strong>128x112 pixel</strong>, 2-bit grayscale PNG image.
+        </p>
+        
+        <!-- The input is now disabled by default. JS will enable it. -->
+        <input type="file" id="imageLoader" accept="image/png" disabled>
+        
+        <!-- Updated initial status message -->
+        <div id="status">Loading resources...</div>
+
+        <div class="result-container">
+            <canvas id="resultCanvas"></canvas>
+        </div>
+        
+        <a id="downloadLink" class="button" style="display: none;">Download Image</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service worker registered.', reg))
+                    .catch(err => console.error('Service worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
